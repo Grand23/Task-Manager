@@ -1,0 +1,44 @@
+rules_version = "2";
+service cloud.firestore {
+    match /database/{database}/documents {
+        //Helper function to chech if user is authenticated
+        function isAuthenticated() {
+            return request.auth != null;
+        }
+
+        //Helper function to check if user is a board member
+        function isBoardMember(boardId) {
+            return request.auth.token.email in get(/databases/$(database)/documents/boards/$(boardId)).data.members;
+        }
+
+        //Board rules
+        match /boards/{boardId} {
+            allow read: if isAuthenticated() &&
+                (resource.data.members.hasAny([request.auth.token.email]) || 
+                 request.auth.uid == resource.data.createdBy);
+                 allow create: if isAuthenticated();
+                 allow update: if isAuthenticated() && isBoardMember(boardId);
+                 allow delete: if isAuthenticated() &&
+                    request.auth.uid == resource.data.createdBy;
+        }
+
+        //Card rules
+        match /cards/{cardId} {
+            allow read: if isAuthenticated();
+            allow create: if isAuthenticated();
+            allow update: if isAuthenticated();
+            allow delete: if isAuthenticated();
+        }
+
+        //Notification rules
+        match /notifications/{notificationId} {
+            allow read: if isAuthenticated() &&
+                request.auth.uid == resource.data.userId;
+            allow create: if isAuthenticated();
+            allow update: id isAuthenticated() &&
+                request.auth.uid == resource.data.userId;
+            allow delete: if isAuthenticated() &&
+                request.auth.uid == resource.data.userId;
+        }
+    }
+}

@@ -1,0 +1,420 @@
+/* App.css
+ * Global styles for the Task Manager application.
+ */
+
+/* Reset default browser margin, padding, and box-sizing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Main app container */
+.App {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  transition: background-color 0.3s ease;
+}
+
+/* True black background for the entire app in dark mode */
+.App.dark-mode {
+  background-color: #000000;
+  min-height: 100vh;
+}
+
+/* Ensure the body/html also become black in dark mode */
+body.dark-mode,
+html.dark-mode {
+  background-color: #000000;
+}
+
+/* Custom scrollbar for board lists */
+.board-lists-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.board-lists-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.board-lists-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.board-lists-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Card hover effects */
+.card-item {
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.card-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Drag and drop styles */
+.dragging {
+  transform: rotate(3deg);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================
+   Auth pages (Login / Register) - animated background & card
+   ============================================================ */
+
+/* Animated gradient background for the auth pages */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f06a6a 100%);
+  background-size: 300% 300%;
+  animation: gradientShift 12s ease infinite;
+}
+
+/* Smoothly animate the gradient position */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Floating decorative shapes behind the card */
+.auth-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+  animation: float 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.auth-blob-1 {
+  width: 300px;
+  height: 300px;
+  background: #ffd166;
+  top: -80px;
+  left: -80px;
+}
+
+.auth-blob-2 {
+  width: 250px;
+  height: 250px;
+  background: #06d6a0;
+  bottom: -60px;
+  right: -60px;
+  animation-delay: 2s;
+}
+
+.auth-blob-3 {
+  width: 180px;
+  height: 180px;
+  background: #118ab2;
+  top: 40%;
+  right: 10%;
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-30px) scale(1.05);
+  }
+}
+
+/* The animated authentication card */
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  padding: 48px 40px;
+  border-radius: 24px !important;
+  animation: cardEntrance 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dark-mode .auth-card {
+  background: rgba(30, 30, 30, 0.9) !important;
+}
+
+@keyframes cardEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Staggered entrance for form fields */
+.auth-field {
+  animation: fieldEntrance 0.6s ease-out both;
+}
+
+.auth-field:nth-child(1) {
+  animation-delay: 0.15s;
+}
+
+.auth-field:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.auth-field:nth-child(3) {
+  animation-delay: 0.35s;
+}
+
+.auth-field:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+@keyframes fieldEntrance {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Glowing action button */
+.auth-submit-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  padding: 12px !important;
+  border-radius: 12px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4) !important;
+}
+
+.auth-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(118, 75, 162, 0.55) !important;
+}
+
+.auth-submit-btn:active {
+  transform: translateY(0);
+}
+
+/* Google button styling */
+.auth-google-btn {
+  border-radius: 12px !important;
+  padding: 12px !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+}
+
+.auth-google-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Link styling */
+.auth-link {
+  color: #667eea;
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.auth-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transition: width 0.3s ease;
+}
+
+.auth-link:hover {
+  color: #764ba2;
+}
+
+.auth-link:hover::after {
+  width: 100%;
+}
+
+/* Brand/logo container at top of the card */
+.auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.auth-brand-icon {
+  font-size: 40px;
+  color: #667eea;
+  animation: spinSlow 6s linear infinite;
+}
+
+@keyframes spinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   Create Board dialog - animated, theme-aware styling
+   ============================================================ */
+
+/* The dialog container/card */
+.create-board-paper {
+  border-radius: 20px !important;
+  overflow: hidden;
+  animation: cardEntrance 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Gradient header banner at the top of the dialog */
+.create-board-header {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 24px 24px;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f06a6a 100%);
+  background-size: 300% 300%;
+  animation: gradientShift 8s ease infinite;
+}
+
+/* Decorative floating blob inside the header */
+.create-board-blob {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  top: -60px;
+  right: -40px;
+  filter: blur(30px);
+  animation: float 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Title text inside the header */
+.create-board-title {
+  color: #fff !important;
+  font-weight: 700 !important;
+  font-size: 1.5rem !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtitle text inside the header */
+.create-board-subtitle {
+  color: rgba(255, 255, 255, 0.85) !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Close button in the header */
+.create-board-close {
+  position: absolute !important;
+  top: 8px;
+  right: 8px;
+  color: #fff !important;
+  transition: transform 0.3s ease !important;
+}
+
+.create-board-close:hover {
+  transform: rotate(90deg) scale(1.1);
+}
+
+/* Make the brand logo (nil) white inside the header */
+.create-board-header .auth-brand-icon {
+  color: #fff;
+}
+
+/* Content area */
+.create-board-content {
+  padding: 24px !important;
+}
+
+/* Animated entrance for each form field */
+.create-board-field {
+  animation: fieldEntrance 0.5s ease-out both;
+}
+
+.create-board-field:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.create-board-field:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.create-board-field:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Row containing the member email input and Add button */
+.create-board-member-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* The Add Member button */
+.create-board-add-member {
+  border-radius: 12px !important;
+  padding: 12px 20px !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  margin-top: 8px !important;
+  transition: all 0.3s ease !important;
+}
+
+.create-board-add-member:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Footer actions */
+.create-board-actions {
+  padding: 16px 24px !important;
+}
+
+.create-board-cancel {
+  text-transform: none !important;
+  font-weight: 600 !important;
+  border-radius: 12px !important;
+}
+
+/* The primary Create Board button (reuses the glowing auth button) */
+.create-board-submit {
+  border-radius: 12px !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  padding: 10px 24px !important;
+}
